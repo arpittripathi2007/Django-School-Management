@@ -27,7 +27,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.25
         }
     },
     {
@@ -58,7 +59,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.85
         }
     },
     {
@@ -89,7 +91,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.60
         }
     },
     {
@@ -120,7 +123,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.92
         }
     },
     {
@@ -151,7 +155,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.55
         }
     },
     {
@@ -182,7 +187,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.10
         }
     },
     {
@@ -213,7 +219,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.95
         }
     },
     {
@@ -244,7 +251,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.78
         }
     },
     {
@@ -275,7 +283,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.70
         }
     },
     {
@@ -306,7 +315,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.40
         }
     },
     {
@@ -337,7 +347,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.00
         }
     },
     {
@@ -368,7 +379,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.80
         }
     },
     {
@@ -399,7 +411,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.65
         }
     },
     {
@@ -430,7 +443,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 3.30
         }
     },
     {
@@ -461,7 +475,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.80
         }
     },
     {
@@ -492,7 +507,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.80
         }
     },
     {
@@ -523,7 +539,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.80
         }
     },
     {
@@ -553,7 +570,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.80
         }
     },
     {
@@ -583,7 +601,8 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.80
         }
     },
     {
@@ -613,7 +632,9 @@
             "paid": true,
             "application_type": "1",
             "migration_status": null,
-            "rejected": false
+            "rejected": false,
+            "gpa": 2.80
+
         }
     }
 ]

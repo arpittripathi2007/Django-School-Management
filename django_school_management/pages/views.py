@@ -47,23 +47,22 @@ def online_admission_payment(request, pk):
     braintree_env = braintree.Environment.Sandbox
 
     # Configure braintree payment
-    try:
-        braintree.Configuration.configure(
-            braintree_env,
-            merchant_id=settings.BRAINTREE_MERCHANT_ID,
-            public_key=settings.BRAINTREE_PUBLIC_KEY,
-            private_key=settings.BRAINTREE_PRIVATE_KEY
-        )
-    except:
-        raise Exception("Payment Gateway is Not Configured Properly.")
-    try:
-        braintree_client_token = braintree.ClientToken.generate(
-            {"registrant": registrant.id})
-    except:
-        braintree_client_token = braintree.ClientToken.generate({})
+    # try:
+    #     braintree.Configuration.configure(
+    #         braintree_env,
+    #         merchant_id=settings.BRAINTREE_MERCHANT_ID,
+    #         public_key=settings.BRAINTREE_PUBLIC_KEY,
+    #         private_key=settings.BRAINTREE_PRIVATE_KEY
+    #     )
+    # except:
+    #     raise Exception("Payment Gateway is Not Configured Properly.")
+    # try:
+        # braintree_client_token = braintree.ClientToken.generate(
+            # {"registrant": pk})
+    # except:
+    # braintree_client_token = braintree.ClientToken.generate({})
     context = {
-        'braintree_client_token': braintree_client_token, 
-        'registrant': registrant,
+        'registrant': AdmissionStudent.objects.get(id=pk),
     }
     return render(request, 'pages/students/admission_payment.html', context)
 

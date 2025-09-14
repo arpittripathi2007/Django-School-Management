@@ -253,7 +253,7 @@ def admit_student(request, pk):
             student.admitted = True
             student.paid = True
             student.admission_date = date.today()
-            send_admission_confirmation_email.delay(student.id)
+            # send_admission_confirmation_email.delay(student.id)
             return redirect("students:admitted_student_list")
     else:
         form = AdmissionForm()
@@ -349,6 +349,7 @@ def students_view(request):
     :return: renders student list with all department
     and semesters list.
     """
+    print(Student.objects.all())
     all_students = Student.objects.select_related(
         "admission_student", "semester", "ac_session"
     ).all()

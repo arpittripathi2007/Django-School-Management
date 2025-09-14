@@ -1162,54 +1162,7 @@
             "user_permissions": []
         }
     },
-    {
-        "model": "accounts.commonuserprofile",
-        "pk": 1,
-        "fields": {
-            "user": [
-                "asha-ahmed"
-            ],
-            "profile_picture": "profile-pictures/edite_45.jpg",
-            "cover_picture": "",
-            "headline": null,
-            "show_headline_in_bio": false,
-            "summary": "",
-            "country": null,
-            "social_links": []
-        }
-    },
-    {
-        "model": "accounts.commonuserprofile",
-        "pk": 2,
-        "fields": {
-            "user": [
-                "tareq"
-            ],
-            "profile_picture": "profile-pictures/Tareq_Monwer-min.jpg",
-            "cover_picture": "cover-pictures/django-cover.webp",
-            "headline": "Fullstack | Djangodev | Pythonista",
-            "show_headline_in_bio": true,
-            "summary": "How much do you learn by just reading and remembering things you see?\r\nA lot, I'd say with you. But the real power of learning, the booster is sharing what you know. Another powerful tool for learning anything is starting up with something hard,\r\nas hard you won't be able to break it down in a few chances. Some people give up at this moment.\r\nBut the ones who survive from giving-up is the one who becomes successful in life.\r\n\r\nTry not to be cheap, share whatever you know, whatever you learn.\r\nI know, this is not a summary, but this is what I want to tell all of you, my friends. \ud83d\udc9a",
-            "country": "BD",
-            "social_links": []
-        }
-    },
-    {
-        "model": "accounts.commonuserprofile",
-        "pk": 3,
-        "fields": {
-            "user": [
-                "tareqmonwer"
-            ],
-            "profile_picture": "",
-            "cover_picture": "",
-            "headline": null,
-            "show_headline_in_bio": false,
-            "summary": "",
-            "country": null,
-            "social_links": []
-        }
-    },
+
     {
         "model": "admin.logentry",
         "pk": 1,

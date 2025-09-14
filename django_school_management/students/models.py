@@ -1,13 +1,13 @@
 from model_utils.models import TimeStampedModel
 
 from django.db import (
-    models, OperationalError, 
+    models, OperationalError,
     IntegrityError, transaction
 )
 from django.conf import settings
 from django_school_management.academics.models import (
     Department, Semester,
-    AcademicSession, Batch, 
+    AcademicSession, Batch,
     TempSerialID
 )
 from django_school_management.teachers.models import Teacher
@@ -60,6 +60,7 @@ class StudentBase(TimeStampedModel):
         Department,
         on_delete=models.CASCADE
     )
+
     class Meta:
         abstract = True
 
@@ -81,7 +82,7 @@ class CounselingComment(TimeStampedModel):
     def __str__(self):
         date = self.created.strftime("%d %B %Y")
         return self.comment
-    
+
     class Meta:
         ordering = ['-created', ]
 
@@ -145,6 +146,10 @@ class AdmissionStudent(StudentBase):
     )
     rejected = models.BooleanField(default=False)
     assigned_as_student = models.BooleanField(default=False)
+    last_exam_name = models.CharField(choices=[('HSC', 'Higher Secondary Certificate'), ('SSC', 'Secondary School Certificate'), ('DAKHIL', 'Dakhil Exam'), ('JDC', 'Junior Dakhil Certificate')], max_length=10, verbose_name='Last Exam', default="HSC") # Moved from Student
+    last_exam_roll = models.CharField(max_length=20, blank=True, null=True) # Added last_exam_roll
+    last_exam_registration = models.CharField(max_length=12, blank=True, null=True)
+    last_exam_result = models.CharField(max_length=10, blank=True, null=True)
 
     def __str__(self):
         return f"{self.name}"
@@ -153,8 +158,8 @@ class AdmissionStudent(StudentBase):
         if self.department_choice != self.choosen_department:
             status = f'From {self.department_choice} to {self.choosen_department}'
             self.migration_status = status
-            super().save(*args, **kwargs)
         super().save(*args, **kwargs)
+
 
 
 class Student(TimeStampedModel):
@@ -163,7 +168,8 @@ class Student(TimeStampedModel):
         on_delete=models.CASCADE
     )
     roll = models.CharField(max_length=6, unique=True, blank=True, null=True)
-    registration_number = models.CharField(max_length=6, unique=True, blank=True, null=True)
+    registration_number = models.CharField(
+        max_length=6, unique=True, blank=True, null=True)
     temp_serial = models.CharField(max_length=50, blank=True, null=True)
     temporary_id = models.CharField(max_length=50, blank=True, null=True)
     semester = models.ForeignKey(
@@ -183,6 +189,7 @@ class Student(TimeStampedModel):
     )
     is_alumni = models.BooleanField(default=False)
     is_dropped = models.BooleanField(default=False)
+
 
     # Managers
     objects = StudentManager()
@@ -213,7 +220,7 @@ class Student(TimeStampedModel):
             # If no temp_id object for this year and department found
             # return 0
             return 0
-    
+
     def get_temp_id(self):
         # Get current year (academic) last two digit
         year_digits = str(self.ac_session.year)[-2:]
@@ -225,7 +232,7 @@ class Student(TimeStampedModel):
         temp_serial_key = self.temp_serial
         # return something like: 21-15-666-15
         temp_id = f'{year_digits}-{batch_digits}-' \
-                    f'{department_code}-{temp_serial_key}'
+                  f'{department_code}-{temp_serial_key}'
         return temp_id
 
     def save(self, *args, **kwargs):
@@ -246,17 +253,17 @@ class Student(TimeStampedModel):
             self.temp_serial = current_temp_id
             self.temporary_id = self.get_temp_id()
             super().save(*args, **kwargs)
-            try:
-                with transaction.atomic():  
-                    temp_serial_id = TempSerialID.objects.create(
-                        student=self,
-                        department=self.admission_student.choosen_department,
-                        year=self.ac_session,
-                        serial=current_temp_id
-                    )
-                    temp_serial_id.save()
-            except IntegrityError:
-                pass
+        try:
+            with transaction.atomic():
+                temp_serial_id = TempSerialID.objects.create(
+                    student=self,
+                    department=self.admission_student.choosen_department,
+                    year=self.ac_session,
+                    serial=current_temp_id
+                )
+                temp_serial_id.save()
+        except IntegrityError:
+            pass
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
@@ -270,7 +277,7 @@ class Student(TimeStampedModel):
 class RegularStudent(TimeStampedModel):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
     created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, 
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE
     )
     semester = models.ForeignKey(

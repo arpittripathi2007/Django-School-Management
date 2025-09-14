@@ -5,13 +5,14 @@ from django.db import models
 from django.conf import settings
 from django.utils.safestring import mark_safe
 from django.urls import reverse
+from datetime import date
 
 from .utils import model_help_texts
 
 
 class InstituteProfile(models.Model):
 	name = models.CharField(max_length=255)
-	date_of_estashment = models.DateField(blank=True, null=True)
+	date_of_estashment = models.DateField(default=date.today, blank=True, null=True)
 	logo  = models.ImageField(upload_to='institute/')
 	logo_small = models.ImageField(upload_to='institute/', blank=True, null=True)
 	site_favicon = models.ImageField(upload_to='institute', blank=True, null=True)
